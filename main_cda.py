@@ -1,7 +1,5 @@
 """CDA (contrastive-adversarial domain adaptation), leave-one-home-out.
 
-Replaces run_train_test_5_4_CDA_2stage_balance_domain.py.
-
 Example:
     python main_cda.py --config configs/cda.json
 """
