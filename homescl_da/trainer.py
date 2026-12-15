@@ -20,7 +20,7 @@ from torch.utils.data import DataLoader
 from .adasyn import adasyn_segments
 from .dataset import (BalancedDomainBatchSampler, CrossHomeClassBatchSampler, DomainDataset,
                       SegmentDataset, collate_domain, collate_segments, cycle)
-from .losses import class_weights, cross_home_supcon
+from .losses import class_weights, cross_home_supcon, weighted_ce
 from .model import MLPBiGRU, build_discriminator, domain_input, entropy_weight, grad_reverse
 from .selection import build_supcon_set
 from .utils import plot_confusion, plot_curves, seed_worker, set_seed
@@ -89,7 +89,7 @@ def train_one_epoch(model, disc, loader, optimizer, cw, cfg,
         x, y, mask = x.to(device), y.to(device), mask.to(device)
         optimizer.zero_grad()
         logits, _ = model(x, mask)
-        loss = F.cross_entropy(logits, y)
+        loss = weighted_ce(logits, y, cw)
         if not torch.isfinite(loss):
             continue
         ce_val, d_val, s_val = loss.item(), 0.0, 0.0
@@ -145,7 +145,7 @@ def evaluate(model, loader, cw, cfg, loss_fn=None):
     for x, y, mask, _ in loader:
         x, y, mask = x.to(device), y.to(device), mask.to(device)
         logits, _ = model(x, mask)
-        loss = loss_fn(logits, y) if loss_fn is not None else F.cross_entropy(logits, y)
+        loss = loss_fn(logits, y) if loss_fn is not None else weighted_ce(logits, y, cw)
         losses.append(loss.item())
         preds.append(logits.argmax(-1).cpu())
         labels.append(y.cpu())
