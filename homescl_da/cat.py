@@ -1,9 +1,8 @@
 """CAT: contrastive adversarial training on the MLP-BiGRU encoder.
 
-Port of run_train_test_5_4_CAT_episode_clean.py
 (Chen et al., arXiv:2407.12782, adapted to CLAP episodes).
 
-  Loss = mlp_ce_weight * CE(MLP head) + gru_ce_weight * CE(BiGRU head)
+  Loss = mlp_ce * CE(MLP head) + gru_ce_weight * CE(BiGRU head)
        + (S+1)-way domain CE via GRL         (source homes + held-out target)
        + cat_weight * L_CAT                  (K closest - K farthest target-bank features)
 
