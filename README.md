@@ -52,8 +52,7 @@ HomeSCL-DA/
 │   └──metadata
 │       ├──batch_index_homeX.tsv
 │       ├──homeX_labeled.tsv
-│       └──homeX_labeled.tsv
-├── scripts/make_toy_data.py # random dataset for a quick sanity check
+│       └──homeX_unlabeled.tsv
 └── requirements.txt
 ```
 
@@ -155,4 +154,5 @@ The training and held-out loaders share one random generator. As a result, setti
 
 ## License
 
-Released for anonymous review. License information will be added upon publication.
+This repository is provided for research and academic purposes.
+A formal license will be added upon publication.
