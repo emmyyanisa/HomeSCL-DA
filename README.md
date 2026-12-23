@@ -71,13 +71,6 @@ python -m pip install -r requirements.txt
 
 ## How to run
 
-**Quick sanity check.** This uses random data and takes about a minute on CPU.
-
-```bash
-python scripts/make_toy_data.py --out toy_data
-python main.py --config toy_data/config.json --epochs 3 --heldout home_2
-```
-
 **Full LOHO run.** Edit `configs/default.json` to point at your data, then run:
 
 ```bash
